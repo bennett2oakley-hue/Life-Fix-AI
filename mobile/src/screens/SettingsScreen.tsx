@@ -1,0 +1,36 @@
+import React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Screen } from "../components/Screen";
+import { palette, spacing } from "../theme";
+
+type Props = { onBack: () => void };
+
+export function SettingsScreen({ onBack }: Props) {
+  return (
+    <Screen>
+      <Pressable accessibilityRole="button" onPress={onBack} style={styles.back}>
+        <Text style={styles.backText}>‹  Back</Text>
+      </Pressable>
+      <Text style={styles.title}>Settings</Text>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>AI assistant</Text>
+        <Text style={styles.body}>Connect your own supported AI provider key to use AI-powered help. You’ll be able to add or remove it here.</Text>
+        <Text style={styles.status}>AI provider setup is coming next.</Text>
+      </View>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Your information</Text>
+        <Text style={styles.body}>Your saved fixes will be stored on this device. Cloud accounts and sync are not enabled in this release.</Text>
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  back: { alignSelf: "flex-start", paddingVertical: 8, paddingRight: 16, marginBottom: spacing.lg },
+  backText: { color: palette.teal, fontSize: 16, fontWeight: "700" },
+  title: { color: palette.ink, fontSize: 28, fontWeight: "800", marginBottom: spacing.lg },
+  card: { backgroundColor: palette.surface, borderRadius: 18, borderWidth: 1, borderColor: palette.border, padding: spacing.lg, marginBottom: spacing.md },
+  cardTitle: { color: palette.ink, fontSize: 17, fontWeight: "700", marginBottom: 8 },
+  body: { color: palette.muted, fontSize: 14, lineHeight: 21 },
+  status: { color: palette.tealDark, fontWeight: "600", marginTop: spacing.md },
+});
