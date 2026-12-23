@@ -37,6 +37,7 @@
 - Create: `mobile/src/screens/HomeScreen.tsx`
 - Create: `mobile/src/screens/SettingsScreen.tsx`
 - Create: `mobile/src/components/Screen.tsx`
+- Create: `mobile/jest.config.js`
 - Test: `mobile/src/navigation/AppNavigator.test.tsx`
 
 **Interfaces:**
@@ -47,7 +48,7 @@
 
 - [ ] **Step 1: Add the focused failing test**
 
-Add Jest/jest-expo configuration and tests asserting that:
+Add Jest/jest-expo configuration, the `test` script, and `@testing-library/react-native` test support. Tests assert that:
 - The initial screen displays Life Fix AI branding, a problem-entry field, category selection, and a Settings action.
 - Selecting Settings displays the Settings screen.
 - Returning from Settings restores the Home screen.
@@ -91,6 +92,7 @@ git commit -m "feat: replace Life Fix AI webview with native app foundation"
 - Modify: `mobile/src/screens/HomeScreen.tsx`
 - Modify: `mobile/src/navigation/AppNavigator.tsx`
 - Create: `mobile/src/storage/fixHistory.test.ts`
+- Modify: `mobile/package.json` (add `@react-native-async-storage/async-storage`)
 - Create: `mobile/src/domain/fix.test.ts`
 
 **Interfaces:**
@@ -147,6 +149,7 @@ git commit -m "feat: add local fix history to Life Fix AI mobile"
 - Modify: `mobile/src/screens/SettingsScreen.tsx`
 - Create: `mobile/src/ai/geminiProvider.test.ts`
 - Create: `mobile/src/ai/keyStore.test.ts`
+- Modify: `mobile/package.json` (add `expo-secure-store`)
 - Modify: `mobile/package.json`
 - Modify: `mobile/README.md`
 
