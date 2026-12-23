@@ -1,10 +1,14 @@
 # Life Fix AI Mobile
 
-Cross-platform Android and iOS application for Life Fix AI.
+Native Android and iOS application built with Expo and React Native. The mobile home and settings screens render natively and do not depend on the hosted web app.
 
-## Architecture
+## Current implementation status
 
-This mobile package uses Expo + React Native with the existing production web application embedded in a native WebView. This gives the buyer one mobile distribution package while preserving the existing product logic and web experience.
+- Native home screen and category selection.
+- Native settings screen.
+- Native navigation between home and settings.
+- No WebView dependency.
+- AI provider, local fix history, photo assistance, and cloud sync are not yet implemented. Do not represent them as available until their implementation and tests are complete.
 
 ## Development
 
@@ -13,21 +17,26 @@ npm install
 npm start
 ```
 
-## Android / iOS builds
+## Tests and validation
 
 ```bash
-npm run build:android
-npm run build:ios
-# or
-npm run build:all
+npm test -- --runInBand
+npx tsc --noEmit
+npx expo config --type public
+npx expo prebuild --no-install
 ```
 
-EAS Build produces installable Android/iOS binaries. Store distribution additionally requires the appropriate Google Play and Apple Developer accounts and signing credentials.
+## Android and iOS builds
 
-## Existing product
+Local native runs:
 
-https://life-fix-ai.onrender.com
+```bash
+npm run android
+npm run ios
+```
 
-## Important
+Store-ready binaries require platform signing and developer accounts. Do not activate paid build services or incur account fees without owner approval.
 
-The native shell is production-oriented, but final store submission still requires app-store metadata, screenshots, privacy disclosures, developer accounts, signing, and device testing.
+## Existing web product
+
+The responsive web app remains separate at https://life-fix-ai.onrender.com.
