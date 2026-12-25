@@ -9,12 +9,13 @@ describe("native Life Fix AI app", () => {
     expect(screen.getByLabelText("Describe your problem")).toBeTruthy();
     expect(screen.getByLabelText("Problem category")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Settings" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Build my plan" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(true);
   });
 
   test("builds a plan from a problem description", () => {
     render(<App />);
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "I cannot log in to my account");
+    expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false);
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
     expect(screen.getByText("A simple tech troubleshooting path")).toBeTruthy();
     expect(screen.getByText("Step-by-step plan")).toBeTruthy();
