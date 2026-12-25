@@ -56,6 +56,14 @@ describe("Life Fix engine", () => {
     expect(readFixHistory(storage)).toEqual([]);
   });
 
+  test("filters invalid records before writing history", () => {
+    const storage = memoryStorage();
+    const valid = createFix("A valid plan", "Other");
+    const invalid = { ...valid, title: "x".repeat(1000) } as Fix;
+    expect(writeFixHistory([valid, invalid], storage)).toBe(true);
+    expect(readFixHistory(storage)).toEqual([valid]);
+  });
+
   test("persists and restores valid history", () => {
     const storage = memoryStorage();
     const fix = createFix("My flight was cancelled", "Travel");
