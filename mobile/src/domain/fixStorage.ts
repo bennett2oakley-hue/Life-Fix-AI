@@ -8,6 +8,10 @@ export type SavedFix = FixPlan & {
 
 export const MOBILE_HISTORY_KEY = "life-fix-mobile-history";
 export const MAX_SAVED_FIXES = 50;
+const VALID_CATEGORIES = new Set([
+  "Home & Repairs", "Money & Bills", "Work & Jobs", "Technology",
+  "Travel", "Relationships", "Organization", "Other",
+]);
 
 function isString(value: unknown, max: number, allowEmpty = false): value is string {
   return typeof value === "string" && value.length <= max && (allowEmpty || value.trim().length > 0);
@@ -20,7 +24,7 @@ export function isSavedFix(value: unknown): value is SavedFix {
     && isString(item.createdAt, 40)
     && Number.isFinite(Date.parse(item.createdAt))
     && isString(item.problem, 2000)
-    && isString(item.category, 80)
+    && typeof item.category === "string" && VALID_CATEGORIES.has(item.category)
     && (item.urgency === "Low" || item.urgency === "Medium" || item.urgency === "High")
     && isString(item.title, 160)
     && isString(item.summary, 1000, true)
@@ -32,7 +36,7 @@ export function isSavedFix(value: unknown): value is SavedFix {
 
 export async function readSavedFixes(): Promise<SavedFix[]> {
   const raw = await AsyncStorage.getItem(MOBILE_HISTORY_KEY);
-  if (!raw) return [];
+  if (!raw || raw.length > 2_000_000) return [];
   try {
     const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter(isSavedFix).slice(0, MAX_SAVED_FIXES) : [];
