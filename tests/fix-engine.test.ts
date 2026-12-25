@@ -19,7 +19,7 @@ describe("Life Fix engine", () => {
   });
 
   test("routes additional immediate-danger phrases to safety guidance", () => {
-    for (const phrase of ["Someone is unconscious", "I think this is an overdose", "There is carbon monoxide", "Someone is not breathing"]) {
+    for (const phrase of ["Someone is unconscious", "I think this is an overdose", "There is carbon monoxide", "Someone is not breathing", "I want to end my life", "I am choking"]) {
       const fix = createFix(phrase, "Other");
       expect(fix.urgency).toBe("High");
       expect(fix.title).toBe("Safety first");
