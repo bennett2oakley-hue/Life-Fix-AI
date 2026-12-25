@@ -30,7 +30,7 @@ export function createFixPlan(problem: string, category: string): FixPlan {
   const text = normalized.toLowerCase();
 
   // Conservative keyword routing. This is a guardrail, not a complete emergency detector.
-  const urgent = /\b(fire|gas leak|smoke|electrical spark|bleeding heavily|severe bleeding|self[- ]harm|suicid(?:e|al)|poison(?:ed|ing)?|overdose|unconscious|not breathing)\b/.test(text);
+  const urgent = /\b(fire|gas leak|smoke|electrical spark|carbon monoxide|danger|serious bleeding|bleeding heavily|self[- ]harm|suicid(?:e|al)|poison(?:ed|ing)?|overdose|unconscious|not breathing|can\x27t breathe|cannot breathe|violence|being attacked)\b/.test(text);
   const money = safeCategory === "Money & Bills" || /\b(bill|rent|debt|money|payment|cash)\b/.test(text);
   const home = safeCategory === "Home & Repairs" || /\b(leak|plumb|toilet|sink|water heater|roof|wall|door|electric|breaker)\b/.test(text);
   const tech = safeCategory === "Technology" || /\b(phone|computer|wifi|internet|app|password|account|login)\b/.test(text);
