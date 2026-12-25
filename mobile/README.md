@@ -8,13 +8,13 @@ Native Android and iOS application built with Expo and React Native. The mobile 
 - Working problem intake that generates a structured, deterministic first-step plan.
 - Conservative keyword-based urgent-risk routing with an emergency-services notice.
 - Input length cap and empty-input validation.
-- Automated tests for navigation, normal plan generation, and urgent routing.
+- Local saved-fix history with validated records, reopen, delete, and clear actions.
+- Automated tests for navigation, normal plan generation, urgent routing, and local storage.
 - No WebView dependency and no paid API requirement.
 
 ## Not yet implemented
 
 - Generative AI provider or BYOK key management.
-- Saved fixes/history or device persistence.
 - Photo assistance, camera, or voice features.
 - Account system, Supabase, or cloud sync.
 - Physical-device acceptance testing or store-ready signed binaries.
