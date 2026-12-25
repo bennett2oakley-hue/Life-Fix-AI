@@ -94,6 +94,7 @@ GitHub Actions [run 51723232807](https://github.com/bennett2oakley-hue/Life-Fix-
 - No user accounts, Supabase, cloud synchronization, or live billing are implemented.
 - CI prebuild is not the same as compiling, signing, installing, or physically testing Android and iOS binaries.
 - No representative physical-device QA or buyer-environment transfer rehearsal has been completed.
+- No custom mobile app icon/splash package, store metadata, or published mobile privacy/terms documents are included.
 - The working branch has not been merged into `main` or deployed to the public web demo.
 
 **Status:** Web CI passes on the verified web commit; mobile CI passes on the current mobile source/configuration. Web and mobile checks both pass; no high/critical or any npm dependency vulnerabilities were reported. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product. The root web dependency tree was reduced to active React/Vite tooling, Vite was upgraded to a patched release, and the updated Bun lockfile is verified with frozen installs. Both web and mobile dependency audits report zero vulnerabilities.
