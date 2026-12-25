@@ -55,11 +55,11 @@ The deployed hashed bundle contained the tested feature implementations. The hos
 **Source tests and production build pass.** The current product remains a pre-revenue client-side MVP / software asset. Do not claim live generative AI, subscriptions, revenue, customers, or cloud persistence. Re-test the deployed site after the next hosting deployment.
 ## Current working-branch verification
 
-**Verified commit:** `57d9e36c7af0d113f31f45a3baf551027b89a42b` on `work/mobile-app-foundation`.
+**Verified commit:** `4ee447586c6e7ecd16bec3637525ccf2c568cb72` on `work/mobile-app-foundation`.
 
 ### Web CI
 
-GitHub Actions [run 51721261781](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261781) completed successfully on the verified commit:
+GitHub Actions [run 51721730718](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261781) completed successfully on the verified commit:
 
 - Bun dependency installation: passed.
 - Web TypeScript check: passed.
@@ -68,9 +68,9 @@ GitHub Actions [run 51721261781](https://github.com/bennett2oakley-hue/Life-Fix-
 
 ### Native mobile CI
 
-GitHub Actions [run 51721261877](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261877) completed successfully on the same verified commit:
+GitHub Actions [run 51721730782](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261877) completed successfully on the same verified commit:
 
-- npm dependency installation: passed.
+- Locked npm installation (`npm ci` using committed `mobile/package-lock.json`): passed.
 - Expo SDK compatibility check: passed.
 - Expo public configuration: passed.
 - Expo native project prebuild: passed.
