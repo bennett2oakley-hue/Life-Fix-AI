@@ -1,6 +1,6 @@
 import React from "react";
 import { describe, expect, jest, test } from "@jest/globals";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import App from "../../App";
 
 jest.mock("expo-status-bar", () => ({ StatusBar: () => null }));
@@ -18,6 +18,7 @@ jest.mock("@react-native-async-storage/async-storage", () => ({
 describe("native Life Fix AI app", () => {
   test("renders native home intake and settings without a hosted web app", async () => {
     render(<App />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
     expect(screen.getByText("Life Fix AI")).toBeTruthy();
     expect(screen.getByLabelText("Describe your problem")).toBeTruthy();
     expect(screen.getByLabelText("Problem category")).toBeTruthy();
@@ -31,6 +32,7 @@ describe("native Life Fix AI app", () => {
 
   test("builds and saves a plan, then lists it in My fixes", async () => {
     render(<App />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "I cannot log in to my account");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
@@ -45,15 +47,18 @@ describe("native Life Fix AI app", () => {
 
   test("routes an urgent hazard to safety guidance", async () => {
     render(<App />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "There is a gas leak");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
     expect(screen.getByText("Safety comes first")).toBeTruthy();
     expect(screen.getByText(/Safety notice: if anyone may be in immediate danger/i)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Saved on this device.")).toBeTruthy());
   });
 
-  test("opens settings and returns to the home screen", () => {
+  test("opens settings and returns to the home screen", async () => {
     render(<App />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
     fireEvent.press(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByText("Settings")).toBeTruthy();
     fireEvent.press(screen.getByRole("button", { name: "Back" }));
