@@ -18,19 +18,30 @@ export interface StorageLike {
 export const HISTORY_KEY = "life-fix-history";
 export const MAX_HISTORY_ITEMS = 50;
 export const MAX_PROBLEM_LENGTH = 2000;
+const VALID_CATEGORIES = new Set([
+  "Home & Repairs", "Money & Bills", "Work & Jobs", "Technology",
+  "Travel", "Relationships", "Organization", "Other",
+]);
+
+function isBoundedString(value: unknown, maxLength: number, allowEmpty = false): value is string {
+  return typeof value === "string" && value.length <= maxLength && (allowEmpty || value.trim().length > 0);
+}
 
 function isFix(value: unknown): value is Fix {
   if (!value || typeof value !== "object") return false;
   const item = value as Partial<Fix>;
-  return typeof item.id === "string"
-    && typeof item.problem === "string"
-    && typeof item.category === "string"
-    && typeof item.createdAt === "string"
+  const createdAt = typeof item.createdAt === "string" ? Date.parse(item.createdAt) : Number.NaN;
+  return isBoundedString(item.id, 100)
+    && isBoundedString(item.problem, MAX_PROBLEM_LENGTH)
+    && typeof item.category === "string" && VALID_CATEGORIES.has(item.category)
+    && Number.isFinite(createdAt)
     && (item.urgency === "Low" || item.urgency === "Medium" || item.urgency === "High")
-    && typeof item.title === "string"
-    && typeof item.summary === "string"
-    && Array.isArray(item.steps) && item.steps.every((step) => typeof step === "string")
-    && Array.isArray(item.watch) && item.watch.every((entry) => typeof entry === "string");
+    && isBoundedString(item.title, 160)
+    && isBoundedString(item.summary, 1000, true)
+    && Array.isArray(item.steps) && item.steps.length > 0 && item.steps.length <= 12
+    && item.steps.every((step) => isBoundedString(step, 1000))
+    && Array.isArray(item.watch) && item.watch.length <= 12
+    && item.watch.every((entry) => isBoundedString(entry, 1000));
 }
 
 export function readFixHistory(storage?: StorageLike): Fix[] {
@@ -72,7 +83,7 @@ function createId(): string {
 export function createFix(problem: string, category: string): Fix {
   const normalizedProblem = problem.trim().slice(0, MAX_PROBLEM_LENGTH);
   const text = normalizedProblem.toLowerCase();
-  const urgent = /fire|gas leak|smoke|electrical spark|danger|bleeding|self-harm|suicide|poison/.test(text);
+  const urgent = /\\b(fire|gas leak|smoke|electrical spark|carbon monoxide|danger|serious bleeding|bleeding heavily|self[- ]harm|suicid(?:e|al)|poison(?:ed|ing)?|overdose|unconscious|not breathing|can't breathe|cannot breathe|violence|being attacked)\\b/.test(text);
   const money = category === "Money & Bills" || /bill|rent|debt|money|payment|cash/.test(text);
   const home = category === "Home & Repairs" || /leak|plumb|toilet|sink|water|heater|roof|wall|door|electric|breaker/.test(text);
   const tech = category === "Technology" || /phone|computer|wifi|internet|app|password|account|login/.test(text);
