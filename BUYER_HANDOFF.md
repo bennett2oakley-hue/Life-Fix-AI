@@ -7,8 +7,8 @@ Life Fix AI turns everyday problems into structured next steps using category-ba
 - Live demo: https://life-fix-ai.onrender.com
 - Source repository: https://github.com/bennett2oakley-hue/Life-Fix-AI
 - Stack: React 19, TypeScript, Vite, Bun, browser localStorage
-- Local development: `bun install`, then `bun run dev`
-- Tests: `bun test`
+- Local development: `bun install --frozen-lockfile`, then `bun run dev`
+- Tests: `bun run test`
 - Production build: `bun run build`
 
 ## Included functionality
@@ -25,9 +25,9 @@ Life Fix AI turns everyday problems into structured next steps using category-ba
 
 ## Verified quality
 
-- GitHub Actions run [45826126815](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/45826126815): unit tests and production build passed.
-- GitHub Actions run [45826126111](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/45826126111): sale-package workflow passed.
-- Public demo smoke test on 2026-11-26 loaded the app and exercised fictional repair and technology examples without observed browser console/runtime errors. The live deployment was not yet refreshed with the latest source fixes at the time of that smoke test.
+- Current web verification: [GitHub Actions run 51722101821](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51722101821) passed Bun frozen-lock installation, TypeScript, ESLint, 12 unit tests, and Vite production build.
+- Current native mobile verification: [GitHub Actions run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721946191) passed locked npm installation, Expo SDK/config checks, native project prebuild, TypeScript, 16 Jest tests, and npm audit (zero vulnerabilities).
+- The older public demo smoke test on 2026-11-26 is historical evidence only. It does not verify the latest working branch or prove that the live Render deployment has been updated.
 
 ## Known limits to disclose
 
