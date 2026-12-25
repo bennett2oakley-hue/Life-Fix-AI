@@ -39,8 +39,8 @@ The current build is a client-side product. User problem history is stored local
 
 ## Current source verification
 
-- Web CI [run 51722101821](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51722101821) passed frozen Bun dependency installation, TypeScript, ESLint, 12 unit tests, and the Vite production build.
-- Native mobile CI [run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721946191) passed locked npm installation, Expo SDK/config checks, native project prebuild, TypeScript, 16 Jest tests, and npm audit with zero vulnerabilities.
+- Web CI [run 51723232849](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51722101821) passed frozen Bun dependency installation, TypeScript, ESLint, 12 unit tests, and the Vite production build.
+- Native mobile CI [run 51723232807](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721946191) passed locked npm installation, Expo SDK/config checks, native project prebuild, TypeScript, 16 Jest tests, and npm audit with zero vulnerabilities.
 - The repository includes an in-progress native Expo prototype with deterministic plan generation and device-local saved fixes. It is not a signed, device-validated, AI-connected or store-ready mobile product.
 
 The older public-demo browser smoke test dated 2026-11-26 is historical and does not establish that the current working branch is deployed to Render. Clipboard contents were not independently verified in that test. See [current QA evidence](docs/CURRENT_QA_EVIDENCE.md) for exact scope and limitations.
