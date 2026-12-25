@@ -2,7 +2,7 @@ name: Build check
 
 on:
   push:
-    branches: [main]
+    branches: [main, work/mobile-app-foundation]
   pull_request:
 
 jobs:
