@@ -83,7 +83,7 @@ function createId(): string {
 export function createFix(problem: string, category: string): Fix {
   const normalizedProblem = problem.trim().slice(0, MAX_PROBLEM_LENGTH);
   const text = normalizedProblem.toLowerCase();
-  const urgent = /\b(fire|gas leak|smoke|electrical spark|carbon monoxide|danger|serious bleeding|bleeding heavily|self[- ]harm|suicid(?:e|al)|poison(?:ed|ing)?|overdose|unconscious|not breathing|can\x27t breathe|cannot breathe|violence|being attacked)\b/.test(text);
+  const urgent = /\b(fire|gas leak|smoke|electrical spark|carbon monoxide|danger|serious bleeding|bleeding heavily|self[- ]harm|suicid(?:e|al)|poison(?:ed|ing)?|overdose|unconscious|not breathing|can\x27t breathe|cannot breathe|choking|seizure|heart attack|stroke|violence|being attacked|being threatened|threatening me|kill myself|end my life|want to die|hurt myself|harm myself)\b/.test(text);
   const money = category === "Money & Bills" || /bill|rent|debt|money|payment|cash/.test(text);
   const home = category === "Home & Repairs" || /leak|plumb|toilet|sink|water|heater|roof|wall|door|electric|breaker/.test(text);
   const tech = category === "Technology" || /phone|computer|wifi|internet|app|password|account|login/.test(text);
