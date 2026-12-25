@@ -41,8 +41,21 @@ The product has been published through the existing app deployment workflow. Dep
 Install dependencies with Bun:
 
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run dev
+```
+
+Run the web tests:
+
+```bash
+bun run test
+```
+
+Run TypeScript and lint checks:
+
+```bash
+bunx tsc --noEmit
+bun run lint
 ```
 
 Create a production build:
