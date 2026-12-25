@@ -170,7 +170,7 @@ export function createFix(problem: string, category: string): Fix {
     problem: normalizedProblem,
     category,
     createdAt: new Date().toISOString(),
-    urgency: urgent ? "High" : category === "Money & Bills" ? "Medium" : "Low",
+    urgency: urgent ? "High" : money ? "Medium" : "Low",
     title,
     summary,
     steps,
