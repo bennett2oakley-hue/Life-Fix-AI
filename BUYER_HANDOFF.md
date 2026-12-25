@@ -25,8 +25,8 @@ Life Fix AI turns everyday problems into structured next steps using category-ba
 
 ## Verified quality
 
-- Current web verification: [GitHub Actions run 51722101821](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51722101821) passed Bun frozen-lock installation, TypeScript, ESLint, 12 unit tests, and Vite production build.
-- Current native mobile verification: [GitHub Actions run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721946191) passed locked npm installation, Expo SDK/config checks, native project prebuild, TypeScript, 16 Jest tests, and npm audit (zero vulnerabilities).
+- Current web verification: [GitHub Actions run 51723232849](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51722101821) passed Bun frozen-lock installation, TypeScript, ESLint, 12 unit tests, and Vite production build.
+- Current native mobile verification: [GitHub Actions run 51723232807](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721946191) passed locked npm installation, Expo SDK/config checks, native project prebuild, TypeScript, 16 Jest tests, and npm audit (zero vulnerabilities).
 - The older public demo smoke test on 2026-11-26 is historical evidence only. It does not verify the latest working branch or prove that the live Render deployment has been updated.
 
 ## Known limits to disclose
