@@ -91,6 +91,7 @@ export default function App() {
   }
 
   function clearHistory() {
+    if (!window.confirm("Clear all saved fixes from this browser? This cannot be undone.")) return;
     setHistory([]);
     setStorageWarning(!writeFixHistory([]));
     setActive(null);
