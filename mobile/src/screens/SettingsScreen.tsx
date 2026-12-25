@@ -19,7 +19,7 @@ export function SettingsScreen({ onBack }: Props) {
       </View>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Your information</Text>
-        <Text style={styles.body}>Your saved fixes will be stored on this device. Cloud accounts and sync are not enabled in this release.</Text>
+        <Text style={styles.body}>This version does not save fixes or sync data to an account. Keep a copy of any plan you need after closing the app.</Text>
       </View>
     </Screen>
   );
