@@ -18,6 +18,22 @@ describe("Life Fix engine", () => {
     expect(fix.watch[0]).toContain("not an emergency service");
   });
 
+  test("routes additional immediate-danger phrases to safety guidance", () => {
+    for (const phrase of ["Someone is unconscious", "I think this is an overdose", "There is carbon monoxide", "Someone is not breathing"]) {
+      const fix = createFix(phrase, "Other");
+      expect(fix.urgency).toBe("High");
+      expect(fix.title).toBe("Safety first");
+    }
+  });
+
+  test("rejects oversized or malformed saved-history records", () => {
+    const valid = createFix("A valid test problem", "Other");
+    const oversized = { ...valid, steps: Array.from({ length: 100 }, () => "step") };
+    const invalidDate = { ...valid, createdAt: "not-a-date" };
+    const storage = memoryStorage(JSON.stringify([valid, oversized, invalidDate]));
+    expect(readFixHistory(storage)).toEqual([valid]);
+  });
+
   test("creates a money plan for bills and rent", () => {
     const fix = createFix("I cannot pay rent this month", "Other");
     expect(fix.title).toBe("A money problem you can work through");
