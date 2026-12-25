@@ -55,27 +55,28 @@ The deployed hashed bundle contained the tested feature implementations. The hos
 **Source tests and production build pass.** The current product remains a pre-revenue client-side MVP / software asset. Do not claim live generative AI, subscriptions, revenue, customers, or cloud persistence. Re-test the deployed site after the next hosting deployment.
 ## Current working-branch verification
 
-**Verified commit:** `4ee447586c6e7ecd16bec3637525ccf2c568cb72` on `work/mobile-app-foundation`.
+**Verified commit:** `800aac6b3840738f12a4e41c4cc2098432687979` on `work/mobile-app-foundation`.
 
 ### Web CI
 
-GitHub Actions [run 51721730718](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261781) completed successfully on the verified commit:
+GitHub Actions [run 51722101821](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261781) completed successfully on the verified commit:
 
 - Bun dependency installation: passed.
 - Web TypeScript check: passed.
-- Web unit tests: passed.
+- ESLint semantic lint: passed.
+- Web unit tests: passed (12 tests).
 - Vite production build: passed.
 
 ### Native mobile CI
 
-GitHub Actions [run 51721730782](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261877) completed successfully on the same verified commit:
+GitHub Actions [run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261877) completed successfully on the same verified commit:
 
 - Locked npm installation (`npm ci` using committed `mobile/package-lock.json`): passed.
 - Expo SDK compatibility check: passed.
 - Expo public configuration: passed.
 - Expo native project prebuild: passed.
 - Mobile TypeScript check: passed.
-- Jest: 3 suites and 15 tests passed.
+- Jest: 3 suites and 16 tests passed.
 - npm dependency audit: 0 vulnerabilities reported (0 low, moderate, high, or critical).
 
 ### Verified mobile functionality
@@ -95,4 +96,4 @@ GitHub Actions [run 51721730782](https://github.com/bennett2oakley-hue/Life-Fix-
 - No representative physical-device QA or buyer-environment transfer rehearsal has been completed.
 - The working branch has not been merged into `main` or deployed to the public web demo.
 
-**Status:** Web CI and mobile CI pass on the verified working-branch commit. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product.
+**Status:** Web CI passes on the verified web commit; mobile CI passes on the current mobile source/configuration. Web and mobile checks both pass; no high/critical or any npm dependency vulnerabilities were reported. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product.
