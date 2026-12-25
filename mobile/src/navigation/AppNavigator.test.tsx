@@ -18,7 +18,7 @@ jest.mock("@react-native-async-storage/async-storage", () => ({
 describe("native Life Fix AI app", () => {
   test("renders native home intake and settings without a hosted web app", async () => {
     render(<App />);
-    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     expect(screen.getByText("Life Fix AI")).toBeTruthy();
     expect(screen.getByLabelText("Describe your problem")).toBeTruthy();
     expect(screen.getByLabelText("Problem category")).toBeTruthy();
@@ -32,7 +32,7 @@ describe("native Life Fix AI app", () => {
 
   test("builds and saves a plan, then lists it in My fixes", async () => {
     render(<App />);
-    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "I cannot log in to my account");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
@@ -47,7 +47,7 @@ describe("native Life Fix AI app", () => {
 
   test("routes an urgent hazard to safety guidance", async () => {
     render(<App />);
-    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "There is a gas leak");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
@@ -58,7 +58,7 @@ describe("native Life Fix AI app", () => {
 
   test("opens settings and returns to the home screen", async () => {
     render(<App />);
-    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     fireEvent.press(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByText("Settings")).toBeTruthy();
     fireEvent.press(screen.getByRole("button", { name: "Back" }));
