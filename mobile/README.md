@@ -24,7 +24,7 @@ Do not represent these unfinished features as available. The current mobile plan
 ## Development
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
