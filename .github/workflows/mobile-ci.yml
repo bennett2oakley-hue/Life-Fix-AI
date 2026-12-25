@@ -17,6 +17,8 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: mobile
@@ -28,13 +30,22 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package.json
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Upload resolved npm lockfile for reproducible handoff
-        uses: actions/upload-artifact@v4
-        with:
-          name: mobile-package-lock
-          path: mobile/package-lock.json
-          retention-days: 1
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+      - name: Commit initial npm lockfile
+        if: github.event_name == 'push'
+        run: |
+          if ! git -C .. ls-files --error-unmatch mobile/package-lock.json >/dev/null 2>&1; then
+            git config --global user.name "github-actions[bot]"
+            git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -C .. add mobile/package-lock.json
+            git -C .. commit -m "chore(mobile): add reproducible npm lockfile"
+            git -C .. push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Check Expo SDK package compatibility
         run: npx expo install --check
       - name: Check Expo configuration
