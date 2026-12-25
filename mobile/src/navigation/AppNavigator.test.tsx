@@ -16,12 +16,16 @@ jest.mock("@react-native-async-storage/async-storage", () => ({
 }));
 
 describe("native Life Fix AI app", () => {
-  test("renders native home intake and settings without a hosted web app", () => {
+  test("renders native home intake and settings without a hosted web app", async () => {
     render(<App />);
     expect(screen.getByText("Life Fix AI")).toBeTruthy();
     expect(screen.getByLabelText("Describe your problem")).toBeTruthy();
     expect(screen.getByLabelText("Problem category")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Settings" })).toBeTruthy();
+    const input = screen.getByLabelText("Describe your problem");
+    fireEvent.changeText(input, "temporary");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
+    fireEvent.changeText(input, "");
     expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(true);
   });
 
