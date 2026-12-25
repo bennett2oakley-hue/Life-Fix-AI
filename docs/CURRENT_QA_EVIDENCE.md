@@ -55,11 +55,11 @@ The deployed hashed bundle contained the tested feature implementations. The hos
 **Source tests and production build pass.** The current product remains a pre-revenue client-side MVP / software asset. Do not claim live generative AI, subscriptions, revenue, customers, or cloud persistence. Re-test the deployed site after the next hosting deployment.
 ## Current working-branch verification
 
-**Verified commit:** `800aac6b3840738f12a4e41c4cc2098432687979` on `work/mobile-app-foundation`.
+**Verified commit:** `8ab4dd6e0381611d3c623f9d88f4fde9b133bd66` on `work/mobile-app-foundation`.
 
 ### Web CI
 
-GitHub Actions [run 51722101821](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261781) completed successfully on the verified commit:
+GitHub Actions [run 51723232849](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261781) completed successfully on the verified commit:
 
 - Bun dependency installation: passed.
 - Web TypeScript check: passed.
@@ -69,7 +69,7 @@ GitHub Actions [run 51722101821](https://github.com/bennett2oakley-hue/Life-Fix-
 
 ### Native mobile CI
 
-GitHub Actions [run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261877) completed successfully on the same verified commit:
+GitHub Actions [run 51723232807](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261877) completed successfully on the same verified commit:
 
 - Locked npm installation (`npm ci` using committed `mobile/package-lock.json`): passed.
 - Expo SDK compatibility check: passed.
@@ -96,4 +96,4 @@ GitHub Actions [run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-
 - No representative physical-device QA or buyer-environment transfer rehearsal has been completed.
 - The working branch has not been merged into `main` or deployed to the public web demo.
 
-**Status:** Web CI passes on the verified web commit; mobile CI passes on the current mobile source/configuration. Web and mobile checks both pass; no high/critical or any npm dependency vulnerabilities were reported. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product. The root web dependency tree was also reduced to the packages used by the active React/Vite app; the updated Bun lockfile is verified with frozen installs.
+**Status:** Web CI passes on the verified web commit; mobile CI passes on the current mobile source/configuration. Web and mobile checks both pass; no high/critical or any npm dependency vulnerabilities were reported. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product. The root web dependency tree was reduced to active React/Vite tooling, Vite was upgraded to a patched release, and the updated Bun lockfile is verified with frozen installs. Both web and mobile dependency audits report zero vulnerabilities.
