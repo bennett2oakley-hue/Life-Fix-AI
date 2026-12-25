@@ -11,7 +11,7 @@ jest.mock("@react-native-async-storage/async-storage", () => ({
 const mockedStorage = jest.mocked(AsyncStorage);
 
 describe("mobile saved-fix storage", () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => { jest.clearAllMocks(); });
 
   test("reads and validates saved fixes", async () => {
     const valid = makeSavedFix(createFixPlan("My Wi-Fi is down", "Technology"));
