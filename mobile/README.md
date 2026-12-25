@@ -1,14 +1,25 @@
 # Life Fix AI Mobile
 
-Native Android and iOS application built with Expo and React Native. The mobile home and settings screens render natively and do not depend on the hosted web app.
+Native Android and iOS application built with Expo and React Native. The mobile app renders native screens and does not depend on the hosted web app.
 
-## Current implementation status
+## Implemented in this branch
 
-- Native home screen and category selection.
-- Native settings screen.
-- Native navigation between home and settings.
-- No WebView dependency.
-- AI provider, local fix history, photo assistance, and cloud sync are not yet implemented. Do not represent them as available until their implementation and tests are complete.
+- Native home screen, category selection, and settings navigation.
+- Working problem intake that generates a structured, deterministic first-step plan.
+- Conservative keyword-based urgent-risk routing with an emergency-services notice.
+- Input length cap and empty-input validation.
+- Automated tests for navigation, normal plan generation, and urgent routing.
+- No WebView dependency and no paid API requirement.
+
+## Not yet implemented
+
+- Generative AI provider or BYOK key management.
+- Saved fixes/history or device persistence.
+- Photo assistance, camera, or voice features.
+- Account system, Supabase, or cloud sync.
+- Physical-device acceptance testing or store-ready signed binaries.
+
+Do not represent these unfinished features as available. The current mobile plan engine is deterministic guidance, not a generative AI model. Its keyword safety checks can miss emergencies.
 
 ## Development
 
