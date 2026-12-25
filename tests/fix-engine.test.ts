@@ -35,7 +35,8 @@ describe("Life Fix engine", () => {
     const valid = createFix("A valid test problem", "Other");
     const oversized = { ...valid, steps: Array.from({ length: 100 }, () => "step") };
     const invalidDate = { ...valid, createdAt: "not-a-date" };
-    const storage = memoryStorage(JSON.stringify([valid, oversized, invalidDate]));
+    const oversizedDate = { ...valid, createdAt: "2".repeat(10000) };
+    const storage = memoryStorage(JSON.stringify([valid, oversized, invalidDate, oversizedDate]));
     expect(readFixHistory(storage)).toEqual([valid]);
   });
 
