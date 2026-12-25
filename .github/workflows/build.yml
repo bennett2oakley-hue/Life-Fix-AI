@@ -19,6 +19,12 @@ jobs:
         run: bunx tsc --noEmit
       - name: Lint web source
         run: bun run lint
+      - name: Audit web dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit --json > npm-audit.json || true
+          node -e 'const a=require("./npm-audit.json"); console.log("Web dependency audit:", JSON.stringify(a.metadata?.vulnerabilities || {}));'
+          npm audit --audit-level=high
       - name: Test web source
         run: bun test tests
       - name: Build web production bundle
