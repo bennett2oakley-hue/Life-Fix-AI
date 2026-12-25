@@ -49,7 +49,7 @@ export function readFixHistory(storage?: StorageLike): Fix[] {
     const target = storage ?? (typeof localStorage !== "undefined" ? localStorage : undefined);
     if (!target) return [];
     const saved = target.getItem(HISTORY_KEY);
-    if (!saved) return [];
+    if (!saved || saved.length > 2_000_000) return [];
     const parsed: unknown = JSON.parse(saved);
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(isFix).slice(0, MAX_HISTORY_ITEMS);
