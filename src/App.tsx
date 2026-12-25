@@ -92,11 +92,7 @@ export default function App() {
 
   function clearHistory() {
     setHistory([]);
-    try {
-      localStorage.removeItem("life-fix-history");
-    } catch {
-      // Storage may be unavailable in privacy-restricted browser modes.
-    }
+    setStorageWarning(!writeFixHistory([]));
     setActive(null);
   }
 
