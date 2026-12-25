@@ -26,7 +26,7 @@ describe("native Life Fix AI app", () => {
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "There is a gas leak");
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
     expect(screen.getByText("Safety comes first")).toBeTruthy();
-    expect(screen.getByText(/call 911 in the United States/i)).toBeTruthy();
+    expect(screen.getByText(/Safety notice: if anyone may be in immediate danger/i)).toBeTruthy();
   });
 
   test("opens settings and returns to the home screen", () => {
