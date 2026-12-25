@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Screen } from "../components/Screen";
 import { createFixPlan, MAX_PROBLEM_LENGTH } from "../domain/fixEngine";
 import { makeSavedFix, readSavedFixes, writeSavedFixes, type SavedFix } from "../domain/fixStorage";
@@ -78,7 +78,24 @@ export function HomeScreen({ onOpenSettings }: Props) {
     setStorageStatus(persisted ? "Saved fixes updated." : "Could not update device storage.");
   }
 
-  async function clearHistory() {
+  function clearHistory() {
+    Alert.alert("Clear saved fixes?", "This will permanently remove all saved fixes from this device.", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Clear all",
+        style: "destructive",
+        onPress: () => {
+          setHistory([]);
+          setPlan(null);
+          void writeSavedFixes([]).then((persisted) => {
+            setStorageStatus(persisted ? "Saved fixes cleared from this device." : "Could not update device storage.");
+          });
+        },
+      },
+    ]);
+  }
+
+  async function clearHistoryLegacy() {
     setHistory([]);
     setPlan(null);
     const persisted = await writeSavedFixes([]);
