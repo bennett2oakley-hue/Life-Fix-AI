@@ -19,7 +19,7 @@ export function SettingsScreen({ onBack }: Props) {
       </View>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Your information</Text>
-        <Text style={styles.body}>This version does not save fixes or sync data to an account. Keep a copy of any plan you need after closing the app.</Text>
+        <Text style={styles.body}>Saved fixes are stored locally on this device. They are not uploaded or synced to an account. You can delete individual fixes or clear your saved history from My fixes.</Text>
       </View>
     </Screen>
   );
