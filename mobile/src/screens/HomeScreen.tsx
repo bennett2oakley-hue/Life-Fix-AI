@@ -162,6 +162,7 @@ export function HomeScreen({ onOpenSettings }: Props) {
             value={problem}
             onChangeText={(value) => {
               setProblem(value);
+              setPlan(null);
               if (error) setError("");
             }}
             placeholder="Tell us what's going on..."
@@ -179,7 +180,7 @@ export function HomeScreen({ onOpenSettings }: Props) {
                 key={item}
                 accessibilityRole="radio"
                 accessibilityState={{ selected: category === item }}
-                onPress={() => setCategory(item)}
+                onPress={() => { setCategory(item); setPlan(null); }}
                 style={[styles.chip, category === item && styles.chipSelected]}
               >
                 <Text style={[styles.chipText, category === item && styles.chipTextSelected]}>{item}</Text>
