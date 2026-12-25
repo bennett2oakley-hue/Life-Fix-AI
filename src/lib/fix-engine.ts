@@ -34,6 +34,7 @@ function isFix(value: unknown): value is Fix {
   return isBoundedString(item.id, 100)
     && isBoundedString(item.problem, MAX_PROBLEM_LENGTH)
     && typeof item.category === "string" && VALID_CATEGORIES.has(item.category)
+    && isBoundedString(item.createdAt, 40)
     && Number.isFinite(createdAt)
     && (item.urgency === "Low" || item.urgency === "Medium" || item.urgency === "High")
     && isBoundedString(item.title, 160)
