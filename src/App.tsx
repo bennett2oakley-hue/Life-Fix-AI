@@ -181,6 +181,7 @@ export default function App() {
         {showHistory && (
           <section className="history">
             <div className="section-head"><div><div className="eyebrow">YOUR SAVED FIXES</div><h1>Fix history</h1></div>{history.length > 0 && <button className="danger-text" onClick={clearHistory}>Clear history</button>}</div>
+            {storageWarning && <p className="form-hint" role="status">Your browser could not update saved history. Changes may not remain after you close or reload this page.</p>}
             {history.length === 0 ? <div className="empty"><div>🧰</div><h2>No saved fixes yet</h2><p>Your fixes stay on this device so you can come back to them.</p><button className="primary" onClick={() => setShowHistory(false)}>Create your first fix</button></div> :
               <div className="history-list">{history.map((fix) => (
                 <div className="history-item" key={fix.id}>
