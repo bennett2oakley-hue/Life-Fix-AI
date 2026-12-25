@@ -47,6 +47,7 @@ Despite the product name, the current app does not call a generative AI model or
 ## Sale representation
 
 Market as a pre-revenue, client-side problem-solving MVP / software asset. Do not claim a connected AI model, validated professional advice, cloud-synced history, paying customers, revenue, or profitability unless separately implemented and independently verified.
+
 ## Native mobile status — working branch
 
 The `work/mobile-app-foundation` branch now includes a native Expo/React Native intake flow, deterministic plan generation, conservative keyword-based urgent-risk routing, and device-local saved fixes with validation, reopen, delete, and clear controls. These are not generative-AI features.
