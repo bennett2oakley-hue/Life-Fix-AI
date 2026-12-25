@@ -5,14 +5,10 @@ import App from "../../App";
 
 jest.mock("expo-status-bar", () => ({ StatusBar: () => null }));
 
-jest.mock("react-native-safe-area-context", () => {
-  const ReactModule = require("react");
-  const { View } = require("react-native");
-  return {
-    SafeAreaProvider: ({ children }: { children: React.ReactNode }) => ReactModule.createElement(View, null, children),
-    SafeAreaView: ({ children, ...props }: { children: React.ReactNode; [key: string]: unknown }) => ReactModule.createElement(View, props, children),
-  };
-});
+jest.mock("react-native-safe-area-context", () => ({
+  SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
+  SafeAreaView: ({ children }: { children: React.ReactNode }) => children,
+}));
 
 jest.mock("@react-native-async-storage/async-storage", () => ({
   getItem: jest.fn().mockResolvedValue(null),
