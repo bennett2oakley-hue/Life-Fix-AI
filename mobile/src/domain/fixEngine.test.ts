@@ -14,7 +14,7 @@ describe("createFixPlan", () => {
   });
 
   test("routes additional urgent-risk phrases before ordinary guidance", () => {
-    for (const phrase of ["carbon monoxide in the house", "someone is not breathing", "I think this is an overdose", "someone is being attacked"]) {
+    for (const phrase of ["carbon monoxide in the house", "someone is not breathing", "I think this is an overdose", "someone is being attacked", "I want to end my life", "someone is choking"]) {
       expect(createFixPlan(phrase, "Other").urgency).toBe("High");
     }
   });
