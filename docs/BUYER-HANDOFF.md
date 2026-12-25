@@ -59,5 +59,6 @@ Still incomplete and not sale-ready as a finished native product:
 - No accounts, Supabase, or cloud synchronization.
 - No verified signed Android/iOS binaries or physical-device acceptance matrix.
 - No clean buyer-environment transfer rehearsal for the mobile project.
+- No custom app icon/splash assets, store metadata, or published mobile privacy/terms documents.
 
 Do not merge this working branch into `main` or claim mobile production readiness until its CI, dependency security audit, Android/iOS builds, device QA, privacy review, and handoff rehearsal have passed.
