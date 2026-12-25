@@ -12,6 +12,12 @@ describe("createFixPlan", () => {
     expect(plan.steps.join(" ")).toContain("Call 911");
   });
 
+  test("routes additional urgent-risk phrases before ordinary guidance", () => {
+    for (const phrase of ["carbon monoxide in the house", "someone is not breathing", "I think this is an overdose", "someone is being attacked"]) {
+      expect(createFixPlan(phrase, "Other").urgency).toBe("High");
+    }
+  });
+
   test("builds money guidance based on category", () => {
     const plan = createFixPlan("I need help organizing my situation", "Money & Bills");
     expect(plan.title).toBe("A money problem you can work through");
