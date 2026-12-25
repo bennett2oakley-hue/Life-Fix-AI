@@ -11,7 +11,7 @@ jest.mock("react-native-safe-area-context", () => ({
 }));
 
 jest.mock("@react-native-async-storage/async-storage", () => ({
-  getItem: async (_key: string) => null,
+  getItem: (_key: string) => new Promise<string | null>((resolve) => setTimeout(() => resolve(null), 0)),
   setItem: async (_key: string, _value: string) => undefined,
 }));
 
