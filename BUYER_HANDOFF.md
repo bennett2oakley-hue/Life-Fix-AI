@@ -47,3 +47,16 @@ Despite the product name, the current app does not call a generative AI model or
 ## Sale representation
 
 Market as a pre-revenue, client-side problem-solving MVP / software asset. Do not claim a connected AI model, validated professional advice, cloud-synced history, paying customers, revenue, or profitability unless separately implemented and independently verified.
+## Native mobile status — working branch
+
+The `work/mobile-app-foundation` branch now includes a native Expo/React Native intake flow, deterministic plan generation, conservative keyword-based urgent-risk routing, and device-local saved fixes with validation, reopen, delete, and clear controls. These are not generative-AI features.
+
+Still incomplete and not sale-ready as a finished native product:
+
+- No AI provider integration or bring-your-own-key setup.
+- No photo assistance, camera, or voice features.
+- No accounts, Supabase, or cloud synchronization.
+- No verified signed Android/iOS binaries or physical-device acceptance matrix.
+- No clean buyer-environment transfer rehearsal for the mobile project.
+
+Do not merge this working branch into `main` or claim mobile production readiness until its CI, dependency security audit, Android/iOS builds, device QA, privacy review, and handoff rehearsal have passed.
