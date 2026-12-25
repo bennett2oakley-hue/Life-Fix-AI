@@ -30,7 +30,7 @@ function isBoundedString(value: unknown, maxLength: number, allowEmpty = false):
 function isFix(value: unknown): value is Fix {
   if (!value || typeof value !== "object") return false;
   const item = value as Partial<Fix>;
-  const createdAt = typeof item.createdAt === "string" ? Date.parse(item.createdAt) : Number.NaN;
+  const createdAt = isBoundedString(item.createdAt, 40) ? Date.parse(item.createdAt) : Number.NaN;
   return isBoundedString(item.id, 100)
     && isBoundedString(item.problem, MAX_PROBLEM_LENGTH)
     && typeof item.category === "string" && VALID_CATEGORIES.has(item.category)
