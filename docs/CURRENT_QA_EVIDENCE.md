@@ -53,3 +53,46 @@ The deployed hashed bundle contained the tested feature implementations. The hos
 ## Release status
 
 **Source tests and production build pass.** The current product remains a pre-revenue client-side MVP / software asset. Do not claim live generative AI, subscriptions, revenue, customers, or cloud persistence. Re-test the deployed site after the next hosting deployment.
+## Current working-branch verification
+
+**Verified commit:** `57d9e36c7af0d113f31f45a3baf551027b89a42b` on `work/mobile-app-foundation`.
+
+### Web CI
+
+GitHub Actions [run 51721261781](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261781) completed successfully on the verified commit:
+
+- Bun dependency installation: passed.
+- Web TypeScript check: passed.
+- Web unit tests: passed.
+- Vite production build: passed.
+
+### Native mobile CI
+
+GitHub Actions [run 51721261877](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721261877) completed successfully on the same verified commit:
+
+- npm dependency installation: passed.
+- Expo SDK compatibility check: passed.
+- Expo public configuration: passed.
+- Expo native project prebuild: passed.
+- Mobile TypeScript check: passed.
+- Jest: 3 suites and 15 tests passed.
+- npm dependency audit: 0 vulnerabilities reported (0 low, moderate, high, or critical).
+
+### Verified mobile functionality
+
+- Native problem intake and category selection.
+- Deterministic step-by-step plan generation.
+- Urgent-risk phrase routing and emergency-services notice.
+- Local-only saved fixes with validation, reopen, individual delete, and confirmed clear-all.
+- Device-storage failure feedback and input length limits.
+
+### Release limitations still open
+
+- The plan engine is rule-based; no generative AI provider or bring-your-own-key setup is implemented.
+- Photo/camera assistance and voice features are not implemented.
+- No user accounts, Supabase, cloud synchronization, or live billing are implemented.
+- CI prebuild is not the same as compiling, signing, installing, or physically testing Android and iOS binaries.
+- No representative physical-device QA or buyer-environment transfer rehearsal has been completed.
+- The working branch has not been merged into `main` or deployed to the public web demo.
+
+**Status:** Web CI and mobile CI pass on the verified working-branch commit. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product.
