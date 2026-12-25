@@ -4,7 +4,7 @@ import { createFix, readFixHistory, writeFixHistory, HISTORY_KEY, type Fix, type
 function memoryStorage(initial: string | null = null): StorageLike & { value: string | null; key: string | null } {
   return {
     value: initial,
-    key: null,
+    key: initial === null ? null : HISTORY_KEY,
     getItem(key) { return key === this.key ? this.value : null; },
     setItem(key, value) { this.key = key; this.value = value; },
   };
