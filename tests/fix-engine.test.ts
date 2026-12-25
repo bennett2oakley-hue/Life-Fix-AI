@@ -39,6 +39,12 @@ describe("Life Fix engine", () => {
     expect(readFixHistory(storage)).toEqual([valid]);
   });
 
+  test("uses medium priority when text reveals a money problem without a selected category", () => {
+    const fix = createFix("My rent is overdue", "Other");
+    expect(fix.title).toBe("A money problem you can work through");
+    expect(fix.urgency).toBe("Medium");
+  });
+
   test("creates a money plan for bills and rent", () => {
     const fix = createFix("I cannot pay rent this month", "Other");
     expect(fix.title).toBe("A money problem you can work through");
