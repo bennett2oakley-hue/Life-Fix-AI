@@ -15,19 +15,10 @@ jest.mock("@react-native-async-storage/async-storage", () => ({
   setItem: async (_key: string, _value: string) => undefined,
 }));
 
-async function renderReadyApp() {
-  let rendered: ReturnType<typeof render> | null = null;
-  await act(async () => {
-    rendered = render(<App />);
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-  if (!rendered) throw new Error("App did not render");
-  return rendered;
-}
-
 describe("native Life Fix AI app", () => {
   test("renders native home intake and settings without a hosted web app", async () => {
-    await renderReadyApp();
+    render(<App />);
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     expect(screen.getByText("Life Fix AI")).toBeTruthy();
     expect(screen.getByLabelText("Describe your problem")).toBeTruthy();
     expect(screen.getByLabelText("Problem category")).toBeTruthy();
@@ -40,7 +31,8 @@ describe("native Life Fix AI app", () => {
   });
 
   test("builds and saves a plan, then lists it in My fixes", async () => {
-    await renderReadyApp();
+    render(<App />);
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "I cannot log in to my account");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
@@ -54,7 +46,8 @@ describe("native Life Fix AI app", () => {
   });
 
   test("routes an urgent hazard to safety guidance", async () => {
-    await renderReadyApp();
+    render(<App />);
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "There is a gas leak");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
@@ -64,7 +57,8 @@ describe("native Life Fix AI app", () => {
   });
 
   test("opens settings and returns to the home screen", async () => {
-    await renderReadyApp();
+    render(<App />);
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "temporary");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Settings" }));
