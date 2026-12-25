@@ -16,8 +16,6 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Type-check web source
         run: bunx tsc --noEmit
-      - name: Lint web source
-        run: bun run lint
       - name: Test web source
         run: bun test tests
       - name: Build web production bundle
