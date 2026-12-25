@@ -14,8 +14,8 @@ export function SettingsScreen({ onBack }: Props) {
       <Text style={styles.title}>Settings</Text>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>AI assistant</Text>
-        <Text style={styles.body}>Connect your own supported AI provider key to use AI-powered help. You’ll be able to add or remove it here.</Text>
-        <Text style={styles.status}>AI provider setup is coming next.</Text>
+        <Text style={styles.body}>The AI provider connection is planned but is not available in this version. The current app does not send your problems to an AI model.</Text>
+        <Text style={styles.status}>Bring-your-own-key setup is not implemented yet.</Text>
       </View>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Your information</Text>
