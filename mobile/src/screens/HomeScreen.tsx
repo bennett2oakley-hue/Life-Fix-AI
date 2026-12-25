@@ -120,6 +120,7 @@ export function HomeScreen({ onOpenSettings }: Props) {
         <View>
           <Text style={styles.heading}>Your saved fixes</Text>
           <Text style={styles.body}>Saved plans stay on this device.</Text>
+          {storageStatus ? <Text accessibilityLiveRegion="polite" style={styles.storageStatus}>{storageStatus}</Text> : null}
           {!historyReady ? <Text style={styles.body}>Loading saved fixes…</Text> : null}
           {historyReady && history.length === 0 ? <Text style={styles.empty}>No saved fixes yet. Build a plan and it will appear here.</Text> : null}
           {history.map((saved) => (
