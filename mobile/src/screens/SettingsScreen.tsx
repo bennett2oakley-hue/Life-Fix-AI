@@ -8,7 +8,7 @@ type Props = { onBack: () => void };
 export function SettingsScreen({ onBack }: Props) {
   return (
     <Screen>
-      <Pressable accessibilityRole="button" onPress={onBack} style={styles.back}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={onBack} style={styles.back}>
         <Text style={styles.backText}>‹  Back</Text>
       </Pressable>
       <Text style={styles.title}>Settings</Text>
