@@ -12,9 +12,6 @@
     "lint": "eslint .",
     "format": "prettier --write ."
   },
-  "overrides": {
-    "rolldown": "1.2.1"
-  },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
