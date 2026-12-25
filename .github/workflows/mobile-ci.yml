@@ -29,6 +29,12 @@ jobs:
           cache-dependency-path: mobile/package.json
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Upload resolved npm lockfile for reproducible handoff
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-package-lock
+          path: mobile/package-lock.json
+          retention-days: 1
       - name: Check Expo SDK package compatibility
         run: npx expo install --check
       - name: Check Expo configuration
