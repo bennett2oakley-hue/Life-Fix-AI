@@ -210,7 +210,7 @@ export function HomeScreen({ onOpenSettings }: Props) {
               ))}
               <Text style={styles.planSectionTitle}>Things to watch out for</Text>
               {plan.watch.map((item, index) => <Text key={`${index}-${item}`} style={styles.watchText}>• {item}</Text>)}
-              <Text accessibilityRole="status" style={styles.storageStatus}>{storageStatus}</Text>
+              <Text accessibilityLiveRegion="polite" style={styles.storageStatus}>{storageStatus}</Text>
               <Pressable accessibilityRole="button" onPress={startAnother} style={styles.secondaryButton}>
                 <Text style={styles.secondaryButtonText}>Start another fix</Text>
               </Pressable>
