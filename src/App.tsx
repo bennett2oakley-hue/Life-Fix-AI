@@ -114,7 +114,7 @@ export default function App() {
           <section className="hero">
             <div className="eyebrow">PRACTICAL HELP, WITHOUT THE RUNAROUND</div>
             <h1>When life feels broken,<br /><span>let's fix what we can.</span></h1>
-            <p className="hero-copy">When life needs fixing, Life Fix AI helps you turn everyday problems into clear, practical next steps.</p>
+            <p className="hero-copy">When life needs fixing, Life Fix AI helps you turn everyday problems into clear, practical next steps. This version uses rule-based guidance and is not connected to a generative AI model.</p>
 
             <form className="fix-card" onSubmit={submit}>
               <label htmlFor="problem">What are you dealing with?</label>
