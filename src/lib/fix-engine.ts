@@ -62,7 +62,7 @@ export function writeFixHistory(history: Fix[], storage?: StorageLike): boolean 
   try {
     const target = storage ?? (typeof localStorage !== "undefined" ? localStorage : undefined);
     if (!target) return false;
-    target.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, MAX_HISTORY_ITEMS)));
+    target.setItem(HISTORY_KEY, JSON.stringify(history.filter(isFix).slice(0, MAX_HISTORY_ITEMS)));
     return true;
   } catch {
     return false;
