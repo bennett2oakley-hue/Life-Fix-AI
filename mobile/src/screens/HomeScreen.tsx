@@ -95,13 +95,6 @@ export function HomeScreen({ onOpenSettings }: Props) {
     ]);
   }
 
-  async function clearHistoryLegacy() {
-    setHistory([]);
-    setPlan(null);
-    const persisted = await writeSavedFixes([]);
-    setStorageStatus(persisted ? "Saved fixes cleared from this device." : "Could not update device storage.");
-  }
-
   function openSavedFix(saved: SavedFix) {
     setPlan(saved);
     setProblem(saved.problem);
