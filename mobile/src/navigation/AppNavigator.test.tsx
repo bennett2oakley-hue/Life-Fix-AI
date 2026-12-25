@@ -59,6 +59,8 @@ describe("native Life Fix AI app", () => {
   test("opens settings and returns to the home screen", async () => {
     render(<App />);
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    fireEvent.changeText(screen.getByLabelText("Describe your problem"), "temporary");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByText("Settings")).toBeTruthy();
     fireEvent.press(screen.getByRole("button", { name: "Back" }));
