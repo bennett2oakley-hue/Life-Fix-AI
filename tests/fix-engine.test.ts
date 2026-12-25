@@ -26,6 +26,11 @@ describe("Life Fix engine", () => {
     }
   });
 
+  test("ignores oversized browser history payloads before parsing", () => {
+    const storage = memoryStorage("x".repeat(2_000_001));
+    expect(readFixHistory(storage)).toEqual([]);
+  });
+
   test("rejects oversized or malformed saved-history records", () => {
     const valid = createFix("A valid test problem", "Other");
     const oversized = { ...valid, steps: Array.from({ length: 100 }, () => "step") };
