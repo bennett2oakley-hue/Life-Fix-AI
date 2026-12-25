@@ -15,9 +15,14 @@ describe("mobile saved-fix storage", () => {
 
   test("reads and validates saved fixes", async () => {
     const valid = makeSavedFix(createFixPlan("My Wi-Fi is down", "Technology"));
-    mockedStorage.getItem.mockResolvedValueOnce(JSON.stringify([valid, { id: "bad" }]));
+    mockedStorage.getItem.mockResolvedValueOnce(JSON.stringify([valid, { id: "bad" }, { ...valid, category: "Invalid" }]));
     expect(await readSavedFixes()).toEqual([valid]);
     expect(mockedStorage.getItem).toHaveBeenCalledWith(MOBILE_HISTORY_KEY);
+  });
+
+  test("ignores oversized saved-history payloads before parsing", async () => {
+    mockedStorage.getItem.mockResolvedValueOnce("x".repeat(2_000_001));
+    expect(await readSavedFixes()).toEqual([]);
   });
 
   test("returns an empty list for malformed JSON", async () => {
