@@ -5,7 +5,7 @@
 The production static site builds with:
 
 ```
-npm install && npm run build
+bun install --frozen-lockfile && bun run build
 ```
 
 The published directory is `dist`.
@@ -15,8 +15,8 @@ The production service is connected to the `main` branch for automatic deploymen
 ## Local verification
 
 ```
-npm install
-npm run build
+bun install --frozen-lockfile
+bun run build
 ```
 
 Preview the production build with:
