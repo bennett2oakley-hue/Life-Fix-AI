@@ -90,6 +90,7 @@ export function HomeScreen({ onOpenSettings }: Props) {
         accessibilityRole="button"
         onPress={buildPlan}
         disabled={!problem.trim()}
+        accessibilityState={{ disabled: !problem.trim() }}
         style={[styles.primaryButton, !problem.trim() && styles.disabledButton]}
       >
         <Text style={styles.primaryButtonText}>Build my plan</Text>
