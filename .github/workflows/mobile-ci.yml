@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - "mobile/**"
+      - "src/lib/fix-engine.ts"
+      - "tests/fix-engine.test.ts"
       - ".github/workflows/mobile-ci.yml"
   pull_request:
     paths:
       - "mobile/**"
+      - "src/lib/fix-engine.ts"
+      - "tests/fix-engine.test.ts"
       - ".github/workflows/mobile-ci.yml"
 
 jobs:
@@ -23,8 +27,20 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: mobile/package.json
-      - run: npm install
-      - run: npx expo config --type public
-      - run: npx expo prebuild --no-install
-      - run: npx tsc --noEmit
-      - run: npm test -- --runInBand
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check Expo SDK package compatibility
+        run: npx expo install --check
+      - name: Check Expo configuration
+        run: npx expo config --type public
+      - name: Generate native projects
+        run: npx expo prebuild --no-install
+      - name: Type-check mobile app
+        run: npx tsc --noEmit
+      - name: Run mobile tests
+        run: npm test -- --runInBand
+      - name: Audit mobile dependencies
+        if: always()
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'const a=require("./npm-audit.json"); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(name + ": " + v.severity + "; direct=" + v.isDirect + "; fix=" + JSON.stringify(v.fixAvailable)); console.log("Audit counts:", JSON.stringify(a.metadata?.vulnerabilities || {}));'
