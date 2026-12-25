@@ -37,11 +37,13 @@ Life Fix AI addresses a simple consumer problem: people often know something is 
 
 The current build is a client-side product. User problem history is stored locally in the browser rather than sent to a central database.
 
-## Quality evidence — 2026-11-26
+## Current source verification
 
-The latest GitHub Actions source verification completed successfully: 7 automated unit tests passed, the Vite production build passed, and the sale-package workflow completed. Tests cover safety routing, money and technology guidance, input limits, malformed history, local persistence, and unavailable storage.
+- Web CI [run 51722101821](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51722101821) passed frozen Bun dependency installation, TypeScript, ESLint, 12 unit tests, and the Vite production build.
+- Native mobile CI [run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-AI/actions/runs/51721946191) passed locked npm installation, Expo SDK/config checks, native project prebuild, TypeScript, 16 Jest tests, and npm audit with zero vulnerabilities.
+- The repository includes an in-progress native Expo prototype with deterministic plan generation and device-local saved fixes. It is not a signed, device-validated, AI-connected or store-ready mobile product.
 
-A read-only browser verification of the current public demo exercised saved-plan history, reopen, delete, text download, and a 390px mobile layout without observed console/runtime errors. Clipboard interaction completed, but copied text could not be independently verified because of browser permission. The host does not expose a build ID, so exact commit-to-deployment identity is unverified. See [current QA evidence](docs/CURRENT_QA_EVIDENCE.md) for exact scope and limitations.
+The older public-demo browser smoke test dated 2026-11-26 is historical and does not establish that the current working branch is deployed to Render. Clipboard contents were not independently verified in that test. See [current QA evidence](docs/CURRENT_QA_EVIDENCE.md) for exact scope and limitations.
 
 ## Current status
 **Working MVP / pre-revenue.**
@@ -63,7 +65,7 @@ A buyer can extend the existing foundation with:
 7. Structured knowledge sources and citations
 8. More specialized fix playbooks
 9. Affiliate/referral partnerships
-10. Mobile packaging if desired
+10. Complete and validate the in-progress native mobile prototype
 
 ## Transfer
 The sale can include the source repository, current deployment information, product documentation, brand/design assets contained in the repository, and a reasonable technical transition period. Hosting should be recreated or transferred under buyer-owned accounts. Personal credentials and unrelated accounts are not transferred.
