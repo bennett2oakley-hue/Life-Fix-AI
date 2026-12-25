@@ -40,8 +40,7 @@ describe("native Life Fix AI app", () => {
   });
 
   test("builds and saves a plan, then lists it in My fixes", async () => {
-    render(<App />);
-    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    await renderReadyApp();
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "I cannot log in to my account");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
@@ -55,8 +54,7 @@ describe("native Life Fix AI app", () => {
   });
 
   test("routes an urgent hazard to safety guidance", async () => {
-    render(<App />);
-    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    await renderReadyApp();
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "There is a gas leak");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Build my plan" }));
@@ -66,8 +64,7 @@ describe("native Life Fix AI app", () => {
   });
 
   test("opens settings and returns to the home screen", async () => {
-    render(<App />);
-    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    await renderReadyApp();
     fireEvent.changeText(screen.getByLabelText("Describe your problem"), "temporary");
     await waitFor(() => expect(screen.getByRole("button", { name: "Build my plan" }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole("button", { name: "Settings" }));
