@@ -96,4 +96,4 @@ GitHub Actions [run 51721946191](https://github.com/bennett2oakley-hue/Life-Fix-
 - No representative physical-device QA or buyer-environment transfer rehearsal has been completed.
 - The working branch has not been merged into `main` or deployed to the public web demo.
 
-**Status:** Web CI passes on the verified web commit; mobile CI passes on the current mobile source/configuration. Web and mobile checks both pass; no high/critical or any npm dependency vulnerabilities were reported. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product.
+**Status:** Web CI passes on the verified web commit; mobile CI passes on the current mobile source/configuration. Web and mobile checks both pass; no high/critical or any npm dependency vulnerabilities were reported. The native mobile product is still an unfinished pre-release build, not a buyer-ready or store-ready AI product. The root web dependency tree was also reduced to the packages used by the active React/Vite app; the updated Bun lockfile is verified with frozen installs.
