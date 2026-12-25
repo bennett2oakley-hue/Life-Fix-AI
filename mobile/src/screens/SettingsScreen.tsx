@@ -19,7 +19,7 @@ export function SettingsScreen({ onBack }: Props) {
       </View>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Your information</Text>
-        <Text style={styles.body}>Saved fixes are stored locally on this device. They are not uploaded or synced to an account. You can delete individual fixes or clear your saved history from My fixes.</Text>
+        <Text style={styles.body}>Saved fixes are stored locally on this device. They are not uploaded or synced to an account. You can delete individual fixes or clear your saved history from My fixes. Avoid entering passwords, verification codes, payment details, or other secrets.</Text>
       </View>
     </Screen>
   );
