@@ -19,6 +19,12 @@ describe("createFixPlan", () => {
     }
   });
 
+  test("assigns medium priority to text-detected money problems", () => {
+    const plan = createFixPlan("My rent is overdue", "Other");
+    expect(plan.title).toBe("A money problem you can work through");
+    expect(plan.urgency).toBe("Medium");
+  });
+
   test("builds money guidance based on category", () => {
     const plan = createFixPlan("I need help organizing my situation", "Money & Bills");
     expect(plan.title).toBe("A money problem you can work through");
