@@ -11,8 +11,8 @@ jest.mock("react-native-safe-area-context", () => ({
 }));
 
 jest.mock("@react-native-async-storage/async-storage", () => ({
-  getItem: jest.fn().mockResolvedValue(null),
-  setItem: jest.fn().mockResolvedValue(undefined),
+  getItem: jest.fn(async (_key: string) => null),
+  setItem: jest.fn(async (_key: string, _value: string) => undefined),
 }));
 
 describe("native Life Fix AI app", () => {
